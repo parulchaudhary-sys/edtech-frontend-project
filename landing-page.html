@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduRoom - Learn Together</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #2563EB;
+    --brand-dark: #1D4ED8;
+    --brand-light: #DBEAFE;
+    --accent: #F59E0B;
+    --dark: #0F172A;
+    --dark2: #1E293B;
+    --text: #334155;
+    --muted: #64748B;
+    --light: #F8FAFC;
+    --white: #ffffff;
+    --border: #E2E8F0;
+    --success: #10B981;
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(37,99,235,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo span {
+    background: var(--brand);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 18px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--brand); }
+
+  .nav-btns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-outline {
+    padding: 8px 20px;
+    border: 1.5px solid var(--brand);
+    border-radius: 8px;
+    color: var(--brand);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-outline:hover { background: var(--brand-light); }
+
+  .btn-primary {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: var(--brand);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    padding: 80px 5%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F0F7FF 0%, #ffffff 60%, #FFF8ED 100%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    border-radius: 50%;
+  }
+
+  .hero-content {
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brand-light);
+    color: var(--brand);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+
+  .badge::before {
+    content: '✦';
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--brand);
+    position: relative;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    max-width: 460px;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .btn-hero {
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    display: inline-block;
+  }
+
+  .btn-hero-primary {
+    background: var(--brand);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.30);
+  }
+
+  .btn-hero-primary:hover {
+    background: var(--brand-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,99,235,0.35);
+  }
+
+  .btn-hero-ghost {
+    background: transparent;
+    color: var(--dark);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-hero-ghost:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44%;
+    max-width: 500px;
+  }
+
+  .dashboard-preview {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.10);
+    overflow: hidden;
+  }
+
+  .preview-header {
+    background: var(--dark);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #FF5F57; }
+  .dot-yellow { background: #FEBC2E; }
+  .dot-green { background: #28C840; }
+
+  .preview-body {
+    padding: 20px;
+    background: var(--light);
+  }
+
+  .preview-card {
+    background: white;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .preview-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .preview-icon.blue { background: var(--brand-light); }
+  .preview-icon.amber { background: #FEF3C7; }
+  .preview-icon.green { background: #D1FAE5; }
+
+  .preview-text h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .preview-text p {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin-top: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--brand);
+  }
+
+  /* FEATURES */
+  .features {
+    padding: 100px 5%;
+    background: white;
+  }
+
+  .section-label {
+    text-align: center;
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.2;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: var(--light);
+    border-radius: var(--radius);
+    padding: 28px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--brand-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 100px 5%;
+    background: var(--dark);
+    color: white;
+  }
+
+  .how .section-title { color: white; }
+  .how .section-label { color: var(--accent); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .step {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .step-num {
+    width: 48px;
+    height: 48px;
+    background: var(--brand);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 16px;
+  }
+
+  .step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: #94A3B8;
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 100px 5%;
+    background: var(--light);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+
+  .stars {
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .testimonial-card p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .author-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .author-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .author-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+    font-style: normal;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 100px 5%;
+    text-align: center;
+    background: white;
+  }
+
+  .cta-box {
+    background: var(--brand);
+    border-radius: 24px;
+    padding: 60px 40px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-box h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .cta-box p {
+    color: rgba(255,255,255,0.8);
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .cta-form {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cta-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cta-form button {
+    padding: 12px 24px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cta-form button:hover {
+    background: #D97706;
+    transform: translateY(-1px);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2);
+    color: #94A3B8;
+    padding: 48px 5% 32px;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo { color: white; }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: #94A3B8;
+    max-width: 250px;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  .footer-links h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 14px;
+  }
+
+  .footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: #94A3B8;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: white; }
+
+  .footer-bottom {
+    border-top: 1px solid #334155;
+    padding-top: 24px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 5%; }
+    .hero h1 { font-size: 34px; }
+    .hero p { font-size: 16px; }
+    .hero-stats { gap: 20px; }
+    .cta-form { flex-direction: column; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp 0.7s ease both; }
+  .hero-content .badge { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-content h1 { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-content p { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-cta { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.5s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="logo">Edu<span>Room</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <div class="nav-btns">
+    <a href="login.html" class="btn-outline">Log in</a>
+    <a href="login.html" class="btn-primary">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">🎓 Online Learning Platform</div>
+    <h1>Learn Smarter,<br><em>Grow Together</em></h1>
+    <p>EduRoom brings students and teachers into live virtual classrooms. Interactive, collaborative, and built for the future of learning.</p>
+    <div class="hero-cta">
+      <a href="login.html" class="btn-hero btn-hero-primary">Start for Free →</a>
+      <a href="#how" class="btn-hero btn-hero-ghost">▶ See how it works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">12K+</span>
+        <span class="stat-label">Active Students</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">350+</span>
+        <span class="stat-label">Expert Teachers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Satisfaction Rate</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="dashboard-preview">
+      <div class="preview-header">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-yellow"></div>
+        <div class="dot dot-green"></div>
+        <span style="color:#94A3B8;font-size:12px;margin-left:8px;">EduRoom Dashboard</span>
+      </div>
+      <div class="preview-body">
+        <div class="preview-card">
+          <div class="preview-icon blue">📐</div>
+          <div class="preview-text">
+            <h4>Mathematics – Algebra</h4>
+            <p>Live class at 3:00 PM</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          </div>
+        </div>
+        <div class="preview-card">
+          <div class="preview-icon amber">⚗️</div>
+          <div class="preview-text">
+            <h4>Science – Physics</h4>
+            <p>Assignment due tomorrow</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%;background:#F59E0B"></div></div>
+          </div>
+        </div>
+        <div class="preview-card">
+          <div class="preview-icon green">🌍</div>
+          <div class="preview-text">
+            <h4>Geography – Maps</h4>
+            <p>Completed ✓</p>
+            <div class="progress-bar"><div class="progress-fill" style="width:100%;background:#10B981"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-label">Why EduRoom</p>
+  <h2 class="section-title">Everything you need to learn effectively</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🎥</div>
+      <h3>Live Classrooms</h3>
+      <p>Join real-time virtual classes with your teacher and classmates. Raise your hand, ask questions, and collaborate live.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h3>Smart Assignments</h3>
+      <p>Submit assignments digitally. Get instant feedback and track your scores all in one place.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Progress Tracking</h3>
+      <p>Visual dashboards show your progress in every subject. Know exactly where you stand and what needs attention.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Instant Messaging</h3>
+      <p>Chat with your teacher and classmates in subject-specific rooms. Collaborate without leaving the platform.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔔</div>
+      <h3>Smart Reminders</h3>
+      <p>Never miss a class or deadline. Get notified about upcoming sessions, assignments, and announcements.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Safe & Secure</h3>
+      <p>Private classrooms with role-based access. Parents and teachers stay informed while students stay safe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <p class="section-label">Getting Started</p>
+  <h2 class="section-title" style="color:white;">Up and running in 3 easy steps</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Create an Account</h3>
+      <p>Sign up for free as a student or teacher. Setup takes under 2 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Join Your Classroom</h3>
+      <p>Enter your classroom code or accept an invite from your teacher.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Start Learning</h3>
+      <p>Attend live sessions, submit work, and track your progress from day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <p class="section-label">Testimonials</p>
+  <h2 class="section-title">Students love EduRoom</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"EduRoom made online classes actually fun. The live classrooms feel just like being in school!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#2563EB;">AS</div>
+        <div class="author-info">
+          <h4>Ananya Sharma</h4>
+          <p>Class 10, Delhi</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"Managing my students has never been easier. I can track every student's progress in real-time."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#10B981;">RK</div>
+        <div class="author-info">
+          <h4>Rahul Kumar</h4>
+          <p>Teacher, Meerut</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"My son's grades improved noticeably after joining EduRoom. The platform keeps him engaged and accountable."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#F59E0B;">PG</div>
+        <div class="author-info">
+          <h4>Priya Gupta</h4>
+          <p>Parent, Lucknow</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h2>Start Your Learning Journey Today</h2>
+    <p>Join thousands of students and teachers already on EduRoom. It's free to get started.</p>
+    <div class="cta-form">
+      <input type="email" placeholder="Enter your email address" />
+      <button onclick="window.location.href='login.html'">Get Started →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">Edu<span>Room</span></a>
+      <p>Connecting students and teachers in the digital classroom of tomorrow.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">For Schools</a></li>
+        <li><a href="#">API</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 EduRoom. All rights reserved. Built with ❤️ for learners everywhere.</p>
+  </div>
+</footer>
+
+</body>
+</html>
